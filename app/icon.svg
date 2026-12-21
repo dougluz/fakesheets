@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#26323c" stroke="#11202a" stroke-width="3" stroke-linejoin="round">
+  <title>Fakesheets dog at a laptop</title>
+  <path d="M13 10Q3 6 2 16L3 29Q4 36 11 29L21 10M43 8Q56 5 57 16L56 26Q55 32 50 29Z"/>
+  <path d="M7 29C7 12 15 4 30 4S52 14 52 29Q56 47 31 50 4 49 7 29Z"/>
+  <path fill="#fffdf6" stroke="none" d="M24 6Q31 14 26 24C24 29 13 27 12 35S24 48 31 48Q49 46 49 35C49 28 39 29 36 24Q32 16 36 7Q31 5 24 6Z"/>
+  <g fill="white" stroke="none">
+    <circle cx="18" cy="21" r="4.6"/><circle cx="43" cy="21" r="4.6"/>
+  </g>
+  <g fill="#11202a" stroke="none">
+    <circle cx="19" cy="22" r="3"/><circle cx="44" cy="22" r="3"/>
+    <path d="M24 31C24 27 38 27 38 31Q31 42 24 31"/>
+  </g>
+  <path d="M26 36Q31 39 36 36C36 47 26 47 26 36Z" fill="#ff9281" stroke-width="2"/>
+  <path d="M5 57Q0 41 14 41Q25 41 24 57Z" fill="#fffdf6"/>
+  <path d="M5 54H29L34 39Q35 36 38 36H59Q63 36 62 40L56 58Q55 61 51 61H9Q4 61 5 54Z" fill="#42d99a"/>
+  <path d="M43 43H53L50 53H40Z" fill="white" stroke="none"/>
+  <path d="M42 47h10m-6 0-2 6" stroke="#138260" stroke-width="1.6"/>
+</svg>

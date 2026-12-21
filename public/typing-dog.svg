@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 166" fill="none" stroke="#18252b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+  <title>A border collie typing at a laptop beside a cup of coffee</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .left-paw { animation: tap .35s .25s 5; }
+      .right-paw { animation: tap .35s .425s 5; }
+      @keyframes tap {
+        0%, 70%, 100% { transform: translateY(0); }
+        34% { transform: translateY(-6px); }
+      }
+    }
+    @media (max-width: 220px) {
+      .flourish { display: none; }
+    }
+  </style>
+
+  <g class="flourish">
+    <path d="M5 123c51 18 89-36 65-40-23-4-17 41 25 19" stroke="#799688" stroke-dasharray="5 7" stroke-width="2"/>
+    <path d="m86 98 13 2-5 12" stroke="#799688" stroke-width="2.2"/>
+    <path d="M112 27q2 16 16 19-14 2-16 19-3-17-16-19 13-3 16-19Z" stroke-width="2.5" fill="#ffd15d"/>
+    <path d="M384 91q2 12 12 14-10 3-12 15-2-12-13-15 11-2 13-14Z" stroke-width="2.3" fill="#ffd15d"/>
+    <path d="M74 53v12m-6-6h12m275-25v14m-7-7h14" stroke="#18a56a"/>
+    <circle cx="34" cy="103" r="3" fill="#19b479" stroke="none"/>
+    <circle cx="369" cy="75" r="3" fill="#18252b" stroke="none"/>
+  </g>
+
+  <!-- Chest, collar and tag -->
+  <path fill="#303c46" d="M146 154Q140 114 179 81L239 82Q272 95 285 154Z"/>
+  <path fill="#fffdf7" d="M181 92Q169 110 187 132L190 124Q200 145 218 152L251 152Q266 122 242 92Z"/>
+  <path fill="#0ba570" d="M175 87Q206 105 247 92L247 104Q209 118 175 100Z"/>
+  <circle cx="221" cy="111" r="8" fill="#ffcb55" stroke-width="2.6"/>
+  <path d="M219 108h3" stroke-width="2.5"/>
+
+  <!-- Floppy ears and white blaze -->
+  <g transform="rotate(6 212 65)">
+    <path fill="#303c46" d="M162 62C160 40 180 20 198 19L194 13Q207 10 216 17L221 11Q225 13 228 19C250 21 265 40 264 64L270 73L263 72Q265 83 251 92L250 87Q243 102 218 103Q190 104 176 91L175 96Q161 90 159 77L153 79Z"/>
+    <path fill="#fffdf7" stroke="none" d="M210 21C218 36 216 53 208 63 199 72 186 68 179 78Q180 88 194 96Q214 105 236 98C246 93 256 84 254 75 252 68 243 69 237 63 226 51 233 34 224 22Q218 18 210 21Z"/>
+    <path fill="#36434d" d="M183 25Q170 14 158 23L141 37Q137 41 144 48L158 63Q164 68 168 57Q172 41 184 32M241 24Q251 13 266 23L279 35Q284 40 276 48L267 59Q262 64 259 53Q255 39 243 32"/>
+    <path stroke="#566571" stroke-width="3" d="m150 40 11-10m101-1 9 9"/>
+    <path d="M183 48q5-5 12-4m43 0q6-2 12 3" stroke="#fffdf7" stroke-width="3.5"/>
+    <!-- Eyes looking down at the keys -->
+    <g fill="#10191e" stroke="none">
+      <ellipse cx="195" cy="60" rx="7.4" ry="9.7"/>
+      <ellipse cx="244" cy="59" rx="6.9" ry="9.3"/>
+      <circle cx="197" cy="57" r="2.6" fill="white"/>
+      <circle cx="246" cy="56" r="2.5" fill="white"/>
+      <ellipse cx="183" cy="69" rx="6.8" ry="3.2" fill="#f59982"/>
+      <ellipse cx="254" cy="68" rx="5.4" ry="3.1" fill="#f59982"/>
+    </g>
+    <path fill="#ff9080" stroke-width="2.8" d="M213 84Q213 98 222 98T231 84Z"/>
+    <path d="M222 84v6" stroke="#cb6054" stroke-width="2"/>
+    <path d="M208 81q5 10 14 0 7 9 14-1m-14 1v-7" stroke-width="3"/>
+    <path d="M212 69c0-5 21-6 21-1q0 5-10 10-10-2-11-9Z" fill="#131e25" stroke-width="2"/>
+    <path d="m217 69 5-1" stroke="#52626a" stroke-width="2.3"/>
+  </g>
+
+  <!-- Takeaway coffee -->
+  <g transform="translate(-5)">
+    <path d="M129 95c9-10-9-10 0-22m9 22c6-5-4-7 1-13" stroke="#94a69d" stroke-width="2.7"/>
+    <path d="M114 110h38l-5 41q0 3-4 3h-20q-4 0-4-3Z" fill="#fffdf6"/>
+    <path d="M116 122h34l-2 20h-30Z" fill="#e2a565" stroke-width="2.7"/>
+    <path d="M111 111q0-5 4-6l2-4h31l3 4q4 1 4 6v2h-44Z" fill="#f4f8f9" stroke-width="3"/>
+    <path d="M133 137c-13-8-3-14 0-8 4-6 13 0 0 8Z" fill="#78492d" stroke="none"/>
+  </g>
+
+  <!-- Keyboard and paws -->
+  <path d="M174 144h134l-5-8H193Z" fill="#d4eee3"/>
+  <path d="M235 137v5m8-5v5m8-5v5" stroke-width="2"/>
+  <g class="right-paw" fill="#fffdf7">
+    <path d="M247 123q16-12 29 2 9 11 2 16-3 3-8 1-5 3-10 0-9 1-9-6"/>
+    <path d="M260 142q-3-4-1-8m11 8q-3-4-2-8" stroke-width="2.6"/>
+  </g>
+  <g class="left-paw">
+    <path d="M158 133q7-22 28-11l20 6-7 17h-30q-18-1-11-12Z" fill="#303c46"/>
+    <path d="M187 123c13 3 24-7 36 0q10 6 8 15-1 7-9 5-4 4-11 1-6 3-13-1l-12-1q-6-9 1-19Z" fill="#fffdf7"/>
+    <path d="M211 144q-4-4-1-11m12 10q-3-4-2-10" stroke-width="2.6"/>
+  </g>
+  <path d="M238 118l3-7m4 11 6-4" stroke-width="2.8"/>
+
+  <!-- Mint laptop with the Fakesheets mark -->
+  <path d="M168 145h165v9H178q-10 0-10-9Z" fill="#91c8b0"/>
+  <path d="M261 153l18-67q1-6 7-6h69q7 0 5 7l-17 61q-1 6-8 6Z" fill="#39b881"/>
+  <path d="M268 154l18-68q2-6 7-6h65q6 0 4 7l-17 61q-1 6-7 6Z" fill="#7de6ae"/>
+  <path d="M293 85h62" stroke="#c9ffda" stroke-width="3.2"/>
+  <g transform="translate(307 106) skewX(-15)" stroke="#145e43" stroke-width="2.5">
+    <rect width="22" height="21" rx="3.5" fill="#fffef4"/>
+    <path d="M1 7h20M1 14h20M9 7v13"/>
+  </g>
+  <path d="M293 53l12-15m-2 26 17-5m-36-23 1-12" stroke-width="3.7"/>
+</svg>

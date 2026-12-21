@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   UrlState,
   parseUrlState,
@@ -13,26 +13,25 @@ import {
 } from "../lib/urlState";
 import { ExportFormat, FakerLocale } from "../lib/types";
 
-function getInitialState(): UrlState {
-  return {
-    seed: generateSeed(),
-    columns: DEFAULT_COLUMNS,
-    rowCount: DEFAULT_ROW_COUNT,
-    format: DEFAULT_FORMAT,
-    locale: "en",
-  };
-}
+const defaults: UrlState = {
+  seed: 0,
+  columns: DEFAULT_COLUMNS,
+  rowCount: DEFAULT_ROW_COUNT,
+  format: DEFAULT_FORMAT,
+  locale: "en",
+};
+
+// Keep the initial client render identical to the static HTML.
+const subscribe = () => () => {};
 
 export function useUrlState() {
-  const [state, setState] = useState<UrlState>(getInitialState);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+  const [state, setState] = useState(parseUrlState);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const parsed = parseUrlState();
-    setState(parsed);
-    setHydrated(true);
-  }, []);
 
   useEffect(() => {
     if (hydrated) {
@@ -73,7 +72,8 @@ export function useUrlState() {
   }, []);
 
   return {
-    state,
+    state: hydrated ? state : defaults,
+    hydrated,
     setColumns,
     setRowCount,
     setFormat,
