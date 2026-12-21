@@ -1,3 +1,4 @@
+import { AVAILABLE_COLUMNS } from "./columns";
 import { ExportFormat, FakerLocale } from "./types";
 
 export const DEFAULT_COLUMNS = ["firstName", "lastName", "email"];
@@ -36,21 +37,22 @@ export function parseUrlState(): UrlState {
 
   const params = new URLSearchParams(window.location.search);
 
-  const seedParam = params.get("seed");
-  const seed = seedParam ? parseInt(seedParam, 10) : generateSeed();
+  const seedParam = parseInt(params.get("seed") ?? "", 10);
+  const seed = Number.isFinite(seedParam) ? seedParam : generateSeed();
 
-  const colsParam = params.get("cols");
-  const columns = colsParam ? colsParam.split(",").filter(Boolean) : DEFAULT_COLUMNS;
+  const keys = params.get("cols")?.split(",") ?? DEFAULT_COLUMNS;
+  const columns = AVAILABLE_COLUMNS.map((column) => column.key).filter((key) => keys.includes(key));
 
-  const rowsParam = params.get("rows");
-  const rowCount = rowsParam ? Math.max(1, Math.min(1000000, parseInt(rowsParam, 10))) : DEFAULT_ROW_COUNT;
+  const rows = parseInt(params.get("rows") ?? "", 10);
+  const rowCount = Number.isFinite(rows) ? Math.max(1, Math.min(1000000, rows)) : DEFAULT_ROW_COUNT;
 
   const formatParam = params.get("format");
   const format: ExportFormat =
     formatParam === "xlsx" ? "xlsx" : formatParam === "json" ? "json" : DEFAULT_FORMAT;
 
   const localeParam = params.get("locale");
-  const locale: FakerLocale = localeParam === "pt_BR" ? "pt_BR" : localeParam === "en" ? "en" : detectLocale();
+  const locale: FakerLocale =
+    localeParam === "pt_BR" ? "pt_BR" : localeParam === "en" ? "en" : detectLocale();
 
   return { seed, columns, rowCount, format, locale };
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,9 +8,10 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const symbols = localFont({
+  src: "./fonts/material-symbols-rounded.ttf",
+  variable: "--font-symbols",
+  display: "block",
 });
 
 const BASE_URL = "https://www.fakesheets.douglasluz.com";
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Fakesheets",
   },
   description:
-    "Generate fake CSV and XLSX spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
+    "Generate fake CSV, XLSX, and JSON spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
   keywords: [
     "fake data generator",
     "mock csv generator",
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
     url: BASE_URL,
     title: "Fakesheets — Fake Spreadsheet Generator",
     description:
-      "Generate fake CSV and XLSX spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
+      "Generate fake CSV, XLSX, and JSON spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
     locale: "en_US",
     siteName: "Fakesheets",
     images: [
@@ -71,16 +73,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Fakesheets — Fake Spreadsheet Generator",
     description:
-      "Generate fake CSV and XLSX spreadsheets with up to 1,000,000 rows of realistic data. 100% client-side.",
+      "Generate fake CSV, XLSX, and JSON spreadsheets with up to 1,000,000 rows of realistic data. 100% client-side.",
     images: ["/opengraph-image"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0F172A" },
-    { media: "(prefers-color-scheme: light)", color: "#3B82F6" },
-  ],
+  themeColor: "#f7f9f7",
 };
 
 const jsonLd = {
@@ -89,7 +88,7 @@ const jsonLd = {
   name: "Fakesheets",
   url: BASE_URL,
   description:
-    "Generate fake CSV and XLSX spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
+    "Generate fake CSV, XLSX, and JSON spreadsheets with up to 1,000,000 rows of realistic data. Powered by Faker.js — 100% client-side, no data leaves your browser.",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript",
@@ -101,8 +100,8 @@ const jsonLd = {
   },
   featureList: [
     "Generate up to 1,000,000 rows of fake data",
-    "Export as CSV or XLSX",
-    "12 column types powered by Faker.js",
+    "Export as CSV, XLSX, or JSON",
+    "21 column types powered by Faker.js",
     "Shareable URLs with reproducible seeds",
     "100% client-side — no data leaves your browser",
     "Multi-language support (English, Português)",
@@ -120,16 +119,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/icon?family=Material+Icons"
-          rel="stylesheet"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en">
+      <body className={`${geistSans.variable} ${symbols.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

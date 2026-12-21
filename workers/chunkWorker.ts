@@ -1,6 +1,5 @@
 import { faker, fakerPT_BR } from "@faker-js/faker";
 import { ChunkConfig, ChunkWorkerMessage } from "../lib/types";
-import { AVAILABLE_COLUMNS } from "../lib/columns";
 
 const PROGRESS_INTERVAL = 5000;
 
@@ -47,9 +46,6 @@ self.onmessage = (e: MessageEvent<ChunkConfig>) => {
     const activeFaker = getFaker(locale);
     activeFaker.seed(seed + workerId);
 
-    const headers = columns.map(
-      (key) => AVAILABLE_COLUMNS.find((c) => c.key === key)?.label ?? key
-    );
     const generators = columns.map(
       (key) => columnGenerators[key]?.(locale) ?? (() => "")
     );

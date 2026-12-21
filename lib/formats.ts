@@ -1,5 +1,3 @@
-import ExcelJS from "exceljs";
-
 function escapeCSVField(field: string): string {
   if (field.includes(",") || field.includes('"') || field.includes("\n")) {
     return '"' + field.replace(/"/g, '""') + '"';
@@ -27,6 +25,7 @@ export function buildJSON(headers: string[], rows: string[][]): Blob {
 }
 
 export async function buildXLSX(headers: string[], rows: string[][]): Promise<Blob> {
+  const { default: ExcelJS } = await import("exceljs");
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet("Data");
   

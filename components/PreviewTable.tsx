@@ -1,57 +1,125 @@
+import { useEffect, useRef, useState } from "react";
+import { GeneratorConfig, WorkerMessage } from "../lib/types";
+import Icon from "./Icon";
+
 interface PreviewTableProps {
-  headers: string[];
-  rows: string[][];
+  config: GeneratorConfig;
+  ready: boolean;
+  disabled: boolean;
+  onRegenerate: () => void;
 }
 
-export default function PreviewTable({ headers, rows }: PreviewTableProps) {
-  return (
-    <div className="bg-surface-dark rounded-2xl border border-border-dark overflow-hidden">
-      <div className="px-6 py-4 border-b border-border-dark flex justify-between items-center bg-slate-800/50">
-        <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
-          Preview Data
-        </h3>
-        <span className="text-xs text-slate-500">
-          Showing {rows.length} rows
-        </span>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-border-dark">
-          <thead className="bg-slate-800">
-            <tr>
-              {headers.map((header, i) => (
-                <th
-                  key={i}
-                  scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider"
-                >
-                  {header}
-                </th>
+type Preview = Extract<WorkerMessage, { type: "preview" | "error" }>;
+
+export default function PreviewTable({ config, ready, disabled, onRegenerate }: PreviewTableProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [data, setData] = useState<Preview | null>(null);
+  const { columns, seed, locale, rowCount } = config;
+  const sampleSize = Math.min(rowCount, 5);
+
+  useEffect(() => {
+    if (!ready || !columns.length) return;
+    const worker = new Worker(new URL("../workers/generator.worker.ts", import.meta.url));
+    worker.onmessage = ({ data }: MessageEvent<Preview>) => {
+      setData(data);
+      worker.terminate();
+    };
+    worker.onerror = () => {
+      setData({ type: "error", message: "Could not load the preview. Try regenerating." });
+      worker.terminate();
+    };
+    worker.postMessage({ columns, seed, locale, preview: true, rowCount: 5, format: "csv" });
+    return () => worker.terminate();
+  }, [ready, columns, seed, locale]);
+
+  const table = !columns.length ? (
+    <p className="empty">Select at least one column to preview and export data.</p>
+  ) : !data ? (
+    <p className="empty" role="status">
+      Loading preview…
+    </p>
+  ) : data.type === "error" ? (
+    <p className="empty" role="alert">
+      {data.message}
+    </p>
+  ) : (
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Sample rows">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            {data.headers.map((header) => (
+              <th scope="col" key={header}>
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.rows.slice(0, sampleSize).map((row, index) => (
+            <tr key={index}>
+              <th scope="row">{index + 1}</th>
+              {row.map((cell, index) => (
+                <td key={index}>{cell}</td>
               ))}
             </tr>
-          </thead>
-          <tbody className="bg-surface-dark divide-y divide-border-dark">
-            {rows.map((row, i) => (
-              <tr
-                key={i}
-                className={`transition-colors ${
-                  i % 2 === 0
-                    ? "hover:bg-slate-800/50"
-                    : "bg-slate-800/30 hover:bg-slate-800/50"
-                }`}
-              >
-                {row.map((cell, j) => (
-                  <td
-                    key={j}
-                    className="px-6 py-4 whitespace-nowrap text-sm text-slate-300"
-                  >
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
+  );
+
+  return (
+    <section className="panel preview" aria-labelledby="preview-title">
+      <div className="panel-heading">
+        <div className="flex items-center gap-3">
+          <h2 id="preview-title">
+            <Icon name="table_chart" />
+            Data preview
+          </h2>
+          {!!columns.length && (
+            <span className="hidden text-sm sm:inline">
+              First {sampleSize} {sampleSize === 1 ? "row" : "rows"}
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-2">
+          <button className="button" onClick={onRegenerate} disabled={disabled || !columns.length}>
+            <Icon name="refresh" />
+            Regenerate
+          </button>
+          <button
+            className="button square"
+            aria-label="Expand preview"
+            title="Expand preview"
+            onClick={() => {
+              setExpanded(true);
+              dialog.current?.showModal();
+            }}
+            disabled={!columns.length || data?.type !== "preview"}
+          >
+            <Icon name="open_in_full" />
+          </button>
+        </div>
+      </div>
+      {table}
+      <dialog ref={dialog} aria-label="Expanded data preview" onClose={() => setExpanded(false)}>
+        <div className="panel-heading">
+          <h2>
+            <Icon name="table_chart" />
+            Data preview
+          </h2>
+          <button
+            className="button square"
+            aria-label="Close preview"
+            onClick={() => dialog.current?.close()}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+        {expanded && table}
+      </dialog>
+    </section>
   );
 }
