@@ -75,7 +75,7 @@ button:disabled, select:disabled, .column-option:has(:disabled) {
   content: "";
   width: 38px;
   height: 38px;
-  background: url("./icon.svg") center / contain no-repeat;
+  background: url("./brand.svg") center / contain no-repeat;
 }
 .button {
   display: inline-flex;
@@ -120,8 +120,8 @@ h1 span { color: var(--green); }
   height: 156px;
   right: 10px;
   z-index: 1;
-  bottom: -17px;
-  background: url("/sheet-buddy.svg") center / contain no-repeat;
+  bottom: -11px;
+  background: url("/typing-dog.svg") center / contain no-repeat;
 }
 
 .builder {
@@ -347,7 +347,7 @@ dialog::backdrop { background: #112d20a1; }
   .container-width { width: calc(100% - 48px); }
   .column-grid { gap: 11px 8px; }
   .column-option { padding-inline: 10px; gap: 7px; font-size: 13px; }
-  .mascot { width: 345px; height: 136px; bottom: -15px; right: -12px; }
+  .mascot { width: 345px; height: 136px; bottom: -10px; right: -12px; }
   .intro { min-height: 146px; }
 }
 @media (max-width: 960px) {
@@ -369,7 +369,7 @@ dialog::backdrop { background: #112d20a1; }
   .outlined { padding-inline: 11px; }
   .builder { grid-template-columns: 1fr; }
   .settings-panel { position: static; }
-  .mascot { width: 240px; height: 95px; right: 0; bottom: -11px; }
+  .mascot { width: 240px; height: 95px; right: 0; bottom: -7px; }
   .intro { min-height: 134px; }
   .intro p { max-width: 310px; font-size: 14px; margin-top: 6px; }
   .column-option { font-size: 14px; padding-inline: 12px; }
@@ -382,7 +382,7 @@ dialog::backdrop { background: #112d20a1; }
   .intro { min-height: 130px; }
   h1 { font-size: clamp(24px, 6.7vw, 32px); }
   .intro p { max-width: min(64vw, 310px); }
-  .mascot { mask-image: linear-gradient(90deg, transparent 2%, black 12%); width: 145px; background-position: right bottom; background-size: 204px auto; height: 81px; right: -5px; bottom: -9px; }
+  .mascot { width: 145px; background-position: 74% bottom; background-size: 210px auto; height: 83px; right: 0; bottom: -6px; }
   h2 { font-size: 17px; gap: 6px; }
   h2 .icon { font-size: 20px; }
   .count { padding: 3px 7px; font-size: 11px; }
@@ -395,7 +395,7 @@ dialog::backdrop { background: #112d20a1; }
   th, td { padding: 10px 14px; }
 }
 @media (max-width: 430px) {
-  .mascot { width: 120px; background-size: 170px auto; height: 68px; bottom: -8px; right: -5px; }
+  .mascot { width: 120px; background-size: 180px auto; height: 72px; bottom: -5px; }
   .intro p { width: 57vw; }
   .site-header .button { font-size: 13px; }
 }
@@ -404,6 +404,6 @@ dialog::backdrop { background: #112d20a1; }
   .container-width { width: calc(100% - 22px); }
   .count, .column-option > .icon, .preview h2 .icon { display: none; }
   .column-option { font-size: 13px; }
-  .mascot { width: 104px; background-size: 148px auto; height: 60px; bottom: -7px; }
+  .mascot { width: 104px; background-size: 155px auto; height: 62px; bottom: -4px; }
   .intro p { font-size: 13px; }
 }
